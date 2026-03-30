@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AI Resume Analyzer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0d1117; /* Single Premium Background */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            width: 95%;
+            max-width: 520px;
+            padding: 45px;
+            background: #161b22;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+            color: white;
+            transition: 0.3s ease;
+        }
+
+        .container:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 30px 70px rgba(0,0,0,0.8);
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: 600;
+            font-size: 24px;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-size: 14px;
+            opacity: 0.8;
+        }
+
+        input {
+            width: 100%;
+            padding: 13px;
+            margin-top: 8px;
+            border-radius: 10px;
+            border: 1px solid #30363d;
+            background: #0d1117;
+            color: white;
+            font-size: 14px;
+            transition: 0.2s ease;
+        }
+
+        input:focus {
+            border-color: #2f81f7;
+            box-shadow: 0 0 10px rgba(47,129,247,0.5);
+            outline: none;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 30px;
+            border-radius: 12px;
+            border: none;
+            background: #2f81f7;
+            color: white;
+            font-weight: 600;
+            font-size: 15px;
+            cursor: pointer;
+            transition: 0.3s ease;
+        }
+
+        button:hover {
+            background: #1f6feb;
+            transform: translateY(-2px);
+        }
+
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background: #0d1117;
+            border-radius: 12px;
+            border: 1px solid #30363d;
+            font-size: 14px;
+        }
+
+        .result h3 {
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .percentage {
+            font-size: 22px;
+            font-weight: 600;
+            margin-top: 10px;
+            color: #2f81f7;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🚀 AI Resume Analyzer</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+        <label>Upload Resume (PDF)</label>
+        <input type="file" name="resume" required>
+
+        <label>Enter Job Skills (comma separated)</label>
+        <input type="text" name="jd" placeholder="python, react, sql" required>
+
+        <button type="submit">Analyze Resume</button>
+    </form>
+
+    {% if matched_skills %}
+    <div class="result">
+        <h3>Matched Skills:</h3>
+        <p>{{ matched_skills }}</p>
+
+        <h3 style="margin-top:15px;">Match Percentage:</h3>
+        <div class="percentage">{{ percentage }}%</div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
